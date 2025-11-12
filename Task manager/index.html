@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!---------------------------------------------------------------------------------
+                                   Main Container
+    ---------------------------------------------------------------------------------->
+    <div class="container">
+      <header>
+        <div>
+          <h1>TaskFlow</h1>
+          <div class="sub">Simple tasks, reliable reminders</div>
+          <div class="quote">
+            “Discipline beats motivation but when both align, you become
+            unstoppable.”
+          </div>
+        </div>
+        <!-------------------------------------------------------------------------- 
+                                     Top Bar Buttons
+        --------------------------------------------------------------------------->
+        <div class="topbar">
+          <button id="notifyToggle" class="btn ghost">
+            Enable notifications
+          </button>
+          <button id="addBtn" class="btn">+ Add Task</button>
+        </div>
+      </header>
+<!-- 
+        ---------------------------------------------------------------------------------
+                                     Main Content
+        --------------------------------------------------------------------------------
+-->
+      <main class="card layout">
+        <section>
+          <div class="controls">
+            <input
+              id="q"
+              class="search"
+              type="text"
+              placeholder="Search tasks..."
+            />
+            <select id="filter">
+              <option value="all">All</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+              <option value="overdue">Overdue</option>
+            </select>
+            <select id="sort">
+              <option value="dateAsc">Due ↑</option>
+              <option value="dateDesc">Due ↓</option>
+              <option value="createdDesc">Newest</option>
+            </select>
+          </div>
+
+          <div id="list" class="task-list"></div>
+          <div id="empty" class="empty" style="display: none">
+            No tasks yet. Add one using "Add Task".<br /><br />“Start now.
+            Perfection can wait.”
+          </div>
+        </section>
+
+        <aside class="right-panel">
+          <div class="card" style="padding: 12px">
+            <label>Reminder window (minutes)</label>
+            <input id="reminderWindow" type="number" min="1" value="60" />
+            <div class="muted small" style="margin-top: 8px">
+              You will get an in app reminder for tasks due within this many
+              minutes. Browser notifications require permission.
+            </div>
+          </div>
+
+          <div class="card" style="padding: 12px">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div><strong>Stats</strong></div>
+              <div id="stats" class="muted small">0 tasks</div>
+            </div>
+            <hr
+              style="border: none; height: 8px; opacity: 0.02; margin: 12px 0"
+            />
+            <div class="muted small">
+              "Small progress every day leads to massive results."
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- 
+        ---------------------------------------------------------------------------------
+                                         Footer
+      -->
+      <footer class="muted">
+        Built with HTML,CSS,JavaScript <br />
+        <b> "Every task you finish is proof you can finish more." </b>
+      </footer>
+    </div>
+
+    <!--------------------------------------------------------------------------------
+                                   Modal: Add / Edit Task
+    ---------------------------------------------------------------------------------->
+    <div id="taskModal" class="modal" aria-hidden="true">
+      <div
+        class="modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <h3 id="modalTitle">Add Task</h3>
+        <label for="taskTitle">Title</label>
+        <input
+          id="taskTitle"
+          type="text"
+          placeholder="e.g. Study Real Analysis"
+        />
+        <label for="taskDesc">Description</label>
+        <textarea
+          id="taskDesc"
+          rows="3"
+          placeholder="Optional details..."
+        ></textarea>
+        <div class="row">
+          <div style="flex: 1">
+            <label for="taskDue">Due Date</label>
+            <input id="taskDue" type="datetime-local" />
+          </div>
+          <div style="width: 120px">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+        <div
+          style="
+            margin-top: 12px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+          "
+        >
+          <button id="cancelModal" class="btn ghost">Cancel</button>
+          <button id="saveTask" class="btn">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastRoot"></div>
+
+    <script src="logics.js"></script>
+  </body>
+</html>
